@@ -8,8 +8,16 @@ import { HeroMotionTitle, HeroMotionLead, HeroMotionActions, HeroPrimaryCTA } fr
 import { RouteFlowLine } from "@/components/landing/RouteFlowLine";
 import { TruckCargoVisual } from "@/components/landing/TruckCargoVisual";
 import { ProductPreview } from "@/components/landing/ProductPreview";
+import { LOAD_TOTALS, TRAILER_LENGTH } from "@/components/landing/load-example";
 
 export const revalidate = 0;
+
+const trailerMaxLabel = TRAILER_LENGTH.toFixed(1).replace(".", ",");
+const loadUsedLabel = LOAD_TOTALS.usedLength.toFixed(1).replace(".", ",");
+const trailerFreeLabel = LOAD_TOTALS.freeLength.toFixed(1).replace(".", ",");
+const loadWeightLabel = String(LOAD_TOTALS.totalWeight).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const loadVolumeLabel = LOAD_TOTALS.totalVolume.toFixed(1).replace(".", ",");
+const loadBaricenterLabel = LOAD_TOTALS.baricenter.toFixed(1).replace(".", ",");
 
 const plans = [
   { key: "BASE", vehicles: "Fino a 15", drivers: "Fino a 15", price: "59", primary: false },
@@ -112,7 +120,7 @@ export default async function HomePage() {
                 <div>
                   <p className="ops-label">Piano di carico</p>
                   <p className="font-display mt-1 text-lg font-semibold" style={{ color: "var(--text)" }}>
-                    Bilico · 7,5 m
+                    Bilico · {trailerMaxLabel} m
                   </p>
                 </div>
                 <span className="chip chip-brand">Esempio</span>
@@ -131,19 +139,22 @@ export default async function HomePage() {
                     className="font-mono text-2xl font-semibold tabular-nums"
                     style={{ color: "var(--text)" }}
                   >
-                    6,8{" "}
+                    {loadUsedLabel}{" "}
                     <span className="text-sm font-normal" style={{ color: "var(--text-label)" }}>
-                      / 7,5 m
+                      / {trailerMaxLabel} m
                     </span>
                   </p>
                   <p className="mt-0.5 text-[11px]" style={{ color: "var(--text-label)" }}>
                     lineari occupati
                   </p>
+                  <p className="mt-2 text-[11px]" style={{ color: "var(--text-label)" }}>
+                    {loadWeightLabel} kg · {loadVolumeLabel} m³ · baricentro {loadBaricenterLabel} m
+                  </p>
                 </div>
                 <div className="text-right">
                   <span className="chip chip-success">Ci sta</span>
                   <p className="mt-1 text-[11px]" style={{ color: "var(--text-label)" }}>
-                    0,7 m liberi
+                    {trailerFreeLabel} m liberi
                   </p>
                 </div>
               </div>
