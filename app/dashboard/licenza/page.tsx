@@ -79,7 +79,7 @@ export default async function LicenzaPage() {
 
             <div className="p-5 bg-[var(--surface)] border border-[var(--surface-border)] rounded-xl">
               <span className="text-xs font-semibold text-[var(--text-label)]   flex items-center mb-3">
-                <CalendarCheck className="w-4 h-4 mr-1.5 text-indigo-300" /> Validità
+                <CalendarCheck className="w-4 h-4 mr-1.5 text-[var(--brand)]" /> Validità
               </span>
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="bg-[var(--surface-soft)] border border-[var(--surface-border)] rounded-xl p-3">
@@ -108,7 +108,7 @@ export default async function LicenzaPage() {
                 </div>
               </div>
               <div className="flex items-center space-x-3">
-                <Users className="w-5 h-5 text-indigo-400" />
+                <Users className="w-5 h-5 text-[var(--brand)]" />
                 <div>
                   <p className="text-[11px]   text-[var(--text-label-soft)]">Autisti</p>
                   <p className="text-lg font-semibold text-[var(--text)]">{payload?.driverLimit ?? "—"}</p>

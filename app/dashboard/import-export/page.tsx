@@ -59,7 +59,7 @@ export default function ImportExportPage() {
     <div className="space-y-6">
       <div>
         <h1 className="flex items-center text-2xl font-semibold text-[var(--text)]">
-          <FileSpreadsheet className="mr-2.5 h-6 w-6 text-indigo-400" /> Import / Export
+          <FileSpreadsheet className="mr-2.5 h-6 w-6 text-[var(--brand)]" /> Import / Export
         </h1>
         <p className="mt-1 text-sm text-[var(--text-label)]">
           Porta dentro i dati dal gestionale che usi già: esporta in CSV, importa in Truck Radar. Le colonne sono flessibili.
@@ -85,7 +85,7 @@ export default function ImportExportPage() {
             <h2 className="font-semibold text-[var(--text)]">{templates[type].label}</h2>
             <p className="mt-1 text-xs text-[var(--text-label-soft)]">CSV con intestazione. Colonne riconosciute automaticamente.</p>
             <div className="mt-4 flex flex-col gap-2">
-              <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+              <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-strong)]">
                 {busy === type ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                 Importa CSV
                 <input
@@ -99,10 +99,10 @@ export default function ImportExportPage() {
                   }}
                 />
               </label>
-              <button type="button" onClick={() => downloadTemplate(type)} className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500">
+              <button type="button" onClick={() => downloadTemplate(type)} className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]">
                 <Download className="h-4 w-4" /> Modello CSV
               </button>
-              <a href={`/api/export?type=${type}`} className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500">
+              <a href={`/api/export?type=${type}`} className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]">
                 <Download className="h-4 w-4" /> Esporta esistenti
               </a>
             </div>
@@ -119,7 +119,7 @@ export default function ImportExportPage() {
             ["customers", "Clienti"],
             ["costs", "Costi mezzi"],
           ].map(([type, label]) => (
-            <a key={type} href={`/api/export?type=${type}`} className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500">
+            <a key={type} href={`/api/export?type=${type}`} className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]">
               <Download className="h-4 w-4" /> {label}
             </a>
           ))}

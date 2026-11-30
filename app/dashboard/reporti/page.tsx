@@ -39,7 +39,7 @@ const STATUS_COLORS: Record<string, string> = {
   IN_CORSO: "bg-amber-500",
   COMPLETATO: "bg-emerald-500",
   ANNULLATO: "bg-red-500",
-  SUBAPPALTATO: "bg-indigo-500",
+  SUBAPPALTATO: "bg-[var(--brand)]",
 };
 
 const STATUSES = [
@@ -100,7 +100,7 @@ function Original_ReportiPage() {
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text)] flex items-center">
-            <BarChart3 className="w-6 h-6 mr-2.5 text-indigo-400" /> Centro Dati & Report
+            <BarChart3 className="w-6 h-6 mr-2.5 text-[var(--brand)]" /> Centro Dati & Report
           </h1>
           <p className="text-sm text-[var(--text-label)] mt-1">
             KPI della flotta, distribuzione per stato, top clienti/autisti ed export CSV.
@@ -108,7 +108,7 @@ function Original_ReportiPage() {
         </div>
         <a
           href={exportUrl}
-          className="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl   flex items-center space-x-2 transition"
+          className="bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-white text-sm font-semibold px-4 py-2.5 rounded-xl   flex items-center space-x-2 transition"
         >
           <Download className="w-4 h-4" />
           <span>Esporta CSV</span>
@@ -126,7 +126,7 @@ function Original_ReportiPage() {
             ["/dashboard/badges", "Badge aziendali"],
             ["/dashboard/kyc", "Verifica KYC"],
           ].map(([href, label]) => (
-            <Link key={href} href={href} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-soft)] px-3 py-2 text-xs font-semibold text-[var(--text-soft)] hover:border-indigo-700 hover:text-white transition">
+            <Link key={href} href={href} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-soft)] px-3 py-2 text-xs font-semibold text-[var(--text-soft)] hover:border-[var(--brand)] hover:text-white transition">
               {label}
             </Link>
           ))}
@@ -171,7 +171,7 @@ function Original_ReportiPage() {
         </div>
         <button
           type="submit"
-          className="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2 rounded-xl flex items-center space-x-2 transition"
+          className="bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-white font-semibold px-4 py-2 rounded-xl flex items-center space-x-2 transition"
         >
           <Filter className="w-4 h-4" />
           <span>Applica</span>
@@ -195,7 +195,7 @@ function Original_ReportiPage() {
               { label: "Viaggi Totali", value: String(data.totali.viaggi), icon: <BarChart3 className="w-5 h-5" />, cls: "text-[var(--text)] bg-[var(--surface-strong)] border-[var(--surface-border)]" },
               { label: "Fatturato", value: eur(data.totali.fatturato), icon: <TrendingUp className="w-5 h-5" />, cls: "text-emerald-300 bg-emerald-950/80 border-emerald-800/60" },
               { label: "Costi Totale", value: eur(data.totali.costi), icon: <CalendarDays className="w-5 h-5" />, cls: "text-amber-300 bg-amber-950/80 border-amber-800/60" },
-              { label: "Margine", value: eur(data.totali.margine), icon: <TrendingUp className="w-5 h-5" />, cls: "text-indigo-300 bg-indigo-950/80 border-indigo-800/60" },
+              { label: "Margine", value: eur(data.totali.margine), icon: <TrendingUp className="w-5 h-5" />, cls: "text-[var(--brand)] bg-[var(--surface-soft)] border-[var(--surface-border)]" },
               { label: "Prezzo Medio", value: eur(data.totali.prezzoMedio), icon: <PieChart className="w-5 h-5" />, cls: "text-sky-300 bg-sky-950/80 border-sky-800/60" },
             ].map((k) => (
               <div key={k.label} className={`p-4 bg-[var(--surface)] border-[var(--surface-border)] border rounded-xl ${k.cls}`}>
@@ -212,7 +212,7 @@ function Original_ReportiPage() {
             {/* Status distribution */}
             <div className="p-6 bg-[var(--surface)] border border-[var(--surface-border)] rounded-xl">
               <h3 className="text-base font-semibold text-[var(--text)] mb-4 flex items-center">
-                <PieChart className="w-5 h-5 mr-2 text-indigo-400" /> Distribuzione per Stato
+                <PieChart className="w-5 h-5 mr-2 text-[var(--brand)]" /> Distribuzione per Stato
               </h3>
               {data.byStatus.length === 0 ? (
                 <p className="text-sm text-[var(--text-label-soft)]">Nessun viaggio nel periodo selezionato.</p>

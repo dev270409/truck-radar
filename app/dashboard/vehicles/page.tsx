@@ -121,7 +121,10 @@ export default function VehiclesPage() {
       const res = await fetch("/api/integrazioni");
       if (!res.ok) return;
       const data = await res.json();
-      const geotab = (data.connessioni ?? []).find((connection: any) => connection.provider === "GEOTAB");
+      const geotab = (data.connessioni ?? []).find(
+        (connection: { provider?: string; geotabSnapshot?: { devices?: ExternalGeotabDevice[]; snapshotAt?: string | null } }) =>
+          connection.provider === "GEOTAB"
+      );
       setGeotabDevices(geotab?.geotabSnapshot?.devices ?? []);
       setGeotabSnapshotAt(geotab?.geotabSnapshot?.snapshotAt ?? null);
     } catch {
@@ -130,7 +133,10 @@ export default function VehiclesPage() {
   };
 
   useEffect(() => {
-    fetchVehicles();
+    const timer = window.setTimeout(() => {
+      void fetchVehicles();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleAddVehicle = async (e: React.FormEvent) => {
@@ -293,14 +299,14 @@ export default function VehiclesPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Link href="/dashboard/analytics?scope=veicolo" className="bg-[var(--surface-strong)] hover:bg-[var(--surface-border)] text-[var(--text)] text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center space-x-2 transition">
-            <BarChart3 className="w-4 h-4" /><span>Analisi mezzi</span>
+          <Link href="/dashboard/analytics?scope=veicolo" className="ops-btn ops-btn--secondary ops-btn--sm">
+            <BarChart3 className="h-4 w-4" /><span>Analisi mezzi</span>
           </Link>
           <button
             onClick={() => setShowAddModal(true)}
-            className="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl   flex items-center space-x-2 transition"
+            className="ops-btn ops-btn--primary ops-btn--sm"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="h-4 w-4" />
             <span>Aggiungi Veicolo</span>
           </button>
         </div>
@@ -388,11 +394,11 @@ export default function VehiclesPage() {
                 <tr>
                   <th className="px-6 py-4">Targa</th>
                   <th className="px-6 py-4">Categoria</th>
-                  <th className="px-6 py-4">Portata (kg)</th>
-                  <th className="px-6 py-4">Volume (m³)</th>
+                  <th className="hidden px-6 py-4 lg:table-cell">Portata (kg)</th>
+                  <th className="hidden px-6 py-4 lg:table-cell">Volume (m³)</th>
                   <th className="px-6 py-4">Stato Operativo</th>
-                  <th className="px-6 py-4">Geotab</th>
-                  <th className="px-6 py-4">Autista Assegnato</th>
+                  <th className="hidden px-6 py-4 xl:table-cell">Geotab</th>
+                  <th className="hidden px-6 py-4 xl:table-cell">Autista Assegnato</th>
                   <th className="px-6 py-4">Documenti</th>
                   <th className="px-6 py-4">Azioni</th>
                 </tr>
@@ -408,8 +414,8 @@ export default function VehiclesPage() {
                         {label(v.categoria)}
                       </span>
                     </td>
-                    <td className="px-6 py-4">{v.portataMaxKg} kg</td>
-                    <td className="px-6 py-4">{v.volumeMaxM3} m³</td>
+                    <td className="hidden px-6 py-4 lg:table-cell">{v.portataMaxKg} kg</td>
+                    <td className="hidden px-6 py-4 lg:table-cell">{v.volumeMaxM3} m³</td>
                     <td className="px-6 py-4">
                       <span
                         className={`text-xs font-semibold px-3 py-1 rounded-full ${
@@ -423,7 +429,7 @@ export default function VehiclesPage() {
                         {label(v.status)}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-xs">
+                    <td className="hidden px-6 py-4 text-xs xl:table-cell">
                       {geo ? (
                         <span className="text-sky-200">
                           {geo.latitude != null && geo.longitude != null
@@ -432,7 +438,7 @@ export default function VehiclesPage() {
                         </span>
                       ) : <span className="text-[var(--text-label-soft)]">—</span>}
                     </td>
-                    <td className="px-6 py-4 text-xs text-[var(--text-label)] font-mono">
+                    <td className="hidden px-6 py-4 text-xs text-[var(--text-label)] font-mono xl:table-cell">
                       {v.drivers && v.drivers.length > 0
                         ? `${v.drivers[0].nome} ${v.drivers[0].cognome}`
                         : "Nessun Autista"}
@@ -440,28 +446,31 @@ export default function VehiclesPage() {
                     <td className="px-6 py-4">
                       <button
                         onClick={() => openDocs(v)}
-                        className="inline-flex items-center space-x-1.5 text-xs font-semibold text-blue-300 hover:text-blue-200 bg-blue-950/40 border border-blue-800/60 px-3 py-1.5 rounded-lg transition"
+                        aria-label={`Documenti di ${v.targa}: ${(v.documents ?? []).length}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-soft)] px-2.5 py-1.5 text-xs font-semibold text-[var(--brand)] transition-colors hover:bg-[var(--surface-border)]"
                       >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span>Documenti ({(v.documents ?? []).length})</span>
+                        <FileText className="h-3.5 w-3.5" />
+                        <span className="tabular-nums">{(v.documents ?? []).length}</span>
                       </button>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => openEdit(v)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-strong)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] transition hover:bg-[var(--surface-border)]"
+                          aria-label={`Modifica ${v.targa}`}
                           title="Modifica mezzo"
+                          className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-strong)] text-[var(--text)] transition-colors hover:bg-[var(--surface-border)]"
                         >
-                          <Pencil className="w-3.5 h-3.5" /> Modifica
+                          <Pencil className="h-3.5 w-3.5" />
                         </button>
                         <button
                           onClick={() => handleDeleteVehicle(v)}
                           disabled={rowBusy === v.id}
-                          className="inline-flex items-center gap-1 rounded-lg border border-red-800/60 bg-red-950/40 px-2.5 py-1.5 text-xs font-semibold text-red-300 transition hover:bg-red-900/50 disabled:opacity-50"
+                          aria-label={`Elimina ${v.targa}`}
                           title="Elimina mezzo"
+                          className="grid h-8 w-8 place-items-center rounded-lg border border-red-800/60 bg-red-950/40 text-red-300 transition-colors hover:bg-red-900/50 disabled:opacity-50"
                         >
-                          {rowBusy === v.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+                          {rowBusy === v.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
                         </button>
                       </div>
                     </td>

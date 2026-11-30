@@ -26,7 +26,7 @@ interface Notifica {
 const tipoIcon: Record<string, { icon: React.ComponentType<{ className?: string }>; cls: string }> = {
   VIAGGIO: { icon: Route, cls: "text-blue-400" },
   DOCUMENTO: { icon: Car, cls: "text-amber-400" },
-  KYC: { icon: ShieldCheck, cls: "text-indigo-400" },
+  KYC: { icon: ShieldCheck, cls: "text-[var(--brand)]" },
   PRELEVO: { icon: Wallet, cls: "text-emerald-400" },
   DDT: { icon: FileText, cls: "text-rose-400" },
 };

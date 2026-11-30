@@ -39,7 +39,7 @@ const statuses = ["RICEVUTO", "CONFERMATO", "IN_VIAGGIO", "CONSEGNATO", "ANNULLA
 const statusStyle: Record<string, string> = {
   RICEVUTO: "bg-amber-950 text-amber-300 border-amber-800",
   CONFERMATO: "bg-sky-950 text-sky-300 border-sky-800",
-  IN_VIAGGIO: "bg-indigo-950 text-indigo-300 border-indigo-800",
+  IN_VIAGGIO: "bg-[var(--surface-soft)] text-[var(--brand)] border-[var(--surface-border)]",
   CONSEGNATO: "bg-emerald-950 text-emerald-300 border-emerald-800",
   ANNULLATO: "bg-red-950 text-red-300 border-red-800",
 };
@@ -259,10 +259,10 @@ export default function OrdiniPage() {
           <p className="mt-1 text-sm text-[var(--text-label)]">Ordini e richieste dal portale cliente, con stati e conversione in viaggio.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <a href="/api/export?type=orders" className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500">
+          <a href="/api/export?type=orders" className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]">
             <Download className="h-4 w-4" /> Esporta CSV
           </a>
-          <button type="button" onClick={load} className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500">
+          <button type="button" onClick={load} className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]">
             <RefreshCw className="h-4 w-4" /> Aggiorna
           </button>
           <button type="button" onClick={() => setShowForm((v) => !v)} className="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white hover:bg-amber-500">
@@ -282,10 +282,10 @@ export default function OrdiniPage() {
           </div>
           {portal ? (
             <div className="flex flex-wrap items-center gap-2">
-              <a href={portalUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:border-indigo-500">
+              <a href={portalUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]">
                 <ExternalLink className="h-3.5 w-3.5" /> Apri portale
               </a>
-              <button type="button" onClick={copyLink} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:border-indigo-500">
+              <button type="button" onClick={copyLink} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]">
                 <Copy className="h-3.5 w-3.5" /> Copia link
               </button>
               <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${portal.enabled ? "border-emerald-800 bg-emerald-950 text-emerald-300" : "border-[var(--surface-border)] bg-[var(--surface)] text-[var(--text-label)]"}`}>
@@ -293,7 +293,7 @@ export default function OrdiniPage() {
               </span>
             </div>
           ) : (
-            <button type="button" onClick={activatePortal} disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+            <button type="button" onClick={activatePortal} disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-[var(--brand)] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />} Attiva portale
             </button>
           )}
@@ -301,7 +301,7 @@ export default function OrdiniPage() {
         <div className="mt-3 grid gap-3 md:grid-cols-[1fr_180px_auto]">
           <input placeholder="Nome brand (es. Trasporti Rossi)" value={brandName} onChange={(e) => setBrandName(e.target.value)} className="rounded-lg border border-[var(--surface-border)] bg-[var(--surface-soft)] px-3 py-2 text-sm text-[var(--text)]" />
           <input type="color" value={brandColor} onChange={(e) => setBrandColor(e.target.value)} className="h-10 w-full rounded-lg border border-[var(--surface-border)] bg-[var(--surface-soft)] px-2" />
-          <button type="button" onClick={updatePortal} disabled={saving || !portal} className="rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500 disabled:opacity-50">
+          <button type="button" onClick={updatePortal} disabled={saving || !portal} className="rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)] disabled:opacity-50">
             Salva brand
           </button>
         </div>
@@ -323,7 +323,7 @@ export default function OrdiniPage() {
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
               </select>
-              <a href="/dashboard/anagrafica" className="text-xs font-semibold text-indigo-300 hover:text-indigo-200">
+              <a href="/dashboard/anagrafica" className="text-xs font-semibold text-[var(--brand)] hover:text-[var(--text)]">
                 Gestisci anagrafica
               </a>
             </div>

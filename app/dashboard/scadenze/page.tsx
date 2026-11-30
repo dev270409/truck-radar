@@ -392,7 +392,7 @@ export default function ScadenzePage() {
             Mezzi, autisti, azienda e calendario divieti con catalogo, rinnovi e stato degli avvisi.
           </p>
         </div>
-        <a href="/api/export?type=vehicles" className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500">
+        <a href="/api/export?type=vehicles" className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]">
           <Download className="h-4 w-4" /> Esporta mezzi
         </a>
       </div>
@@ -447,7 +447,7 @@ export default function ScadenzePage() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id as typeof tab)}
-              className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold ${tab === item.id ? "border-indigo-500 bg-indigo-950/50 text-indigo-200" : "border-[var(--surface-border)] text-[var(--text-soft)] hover:border-[var(--text-label)]"}`}
+              className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold ${tab === item.id ? "border-[var(--brand)] bg-[var(--surface-soft)] text-[var(--text)]" : "border-[var(--surface-border)] text-[var(--text-soft)] hover:border-[var(--text-label)]"}`}
             >
               <Icon className="h-4 w-4" /> {item.label}
             </button>
@@ -466,7 +466,7 @@ export default function ScadenzePage() {
         <section className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="flex items-center font-semibold text-[var(--text)]"><Settings2 className="mr-2 h-4 w-4 text-indigo-300" /> Catalogo e avvisi email</h2>
+              <h2 className="flex items-center font-semibold text-[var(--text)]"><Settings2 className="mr-2 h-4 w-4 text-[var(--brand)]" /> Catalogo e avvisi email</h2>
               <p className="mt-1 text-xs text-[var(--text-label)]">Le voci spuntate compaiono nelle scadenze. Gli avvisi partono solo con destinatari e provider configurati.</p>
             </div>
             <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold  ${alertStatus?.senzaDestinatari ? "border-amber-700 text-amber-200" : "border-emerald-700 text-emerald-200"}`}>
@@ -487,7 +487,7 @@ export default function ScadenzePage() {
                   Avvisi attivi
                 </label>
               </div>
-              <button type="button" onClick={saveSettings} disabled={saving || !alertStatus?.canEdit} className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+              <button type="button" onClick={saveSettings} disabled={saving || !alertStatus?.canEdit} className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />} Salva configurazione
               </button>
               {!alertStatus?.canEdit && <p className="text-[11px] text-[var(--text-label-soft)]">Solo l&apos;amministratore può modificare la configurazione.</p>}
@@ -581,7 +581,7 @@ export default function ScadenzePage() {
                   {item.sourceTable === "VehicleDeadline" ? (
                     <button type="button" onClick={() => remove("vehicle", item.id)} className="text-[var(--text-label)] hover:text-red-300" aria-label="Elimina"><Trash2 className="h-4 w-4" /></button>
                   ) : (
-                    <a href="/dashboard/vehicles" className="rounded-lg border border-[var(--surface-border)] px-2 py-1 text-xs font-semibold text-[var(--text)] hover:border-indigo-500">Apri mezzo</a>
+                    <a href="/dashboard/vehicles" className="rounded-lg border border-[var(--surface-border)] px-2 py-1 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]">Apri mezzo</a>
                   )}
                 </div>
               );

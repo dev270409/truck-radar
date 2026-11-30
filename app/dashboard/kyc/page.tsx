@@ -147,12 +147,12 @@ export default function KycReviewPage() {
         </div>
       )}
 
-      <div className="p-4 rounded-xl border border-violet-800/60 bg-violet-950/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-soft)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center space-x-3">
-          <ShieldCheck className="w-5 h-5 text-violet-400" />
+          <ShieldCheck className="w-5 h-5 text-[var(--text-label)]" />
           <div>
-            <p className="font-semibold text-violet-200">Livello 2: Borsa Carichi / Marketplace</p>
-            <p className="text-xs text-violet-400">
+            <p className="font-semibold text-[var(--text)]">Livello 2: Borsa Carichi / Marketplace</p>
+            <p className="text-xs text-[var(--text-label)]">
               6 documenti: Licenza Conto Terzi, Albo Trasportatori, Licenza REN, Polizza CMR, DURC, Delega Firma
             </p>
           </div>
@@ -181,21 +181,21 @@ export default function KycReviewPage() {
 
       {/* KYB Zero-Form: estrazione automatica */}
       {kyb && (
-        <div className="rounded-xl border border-indigo-800/60 bg-indigo-950/30 p-5">
+        <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-soft)] p-5">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-950 border border-indigo-800/80 flex items-center justify-center text-indigo-300 flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[var(--surface-soft)] border border-[var(--surface-border)] flex items-center justify-center text-[var(--brand)] flex-shrink-0">
                 <ScanText className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-[var(--text)] flex items-center space-x-2">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <Sparkles className="w-4 h-4 text-[var(--brand)]" />
                   <span>Compilazione automatica KYB (Zero-Form)</span>
                 </p>
                 <p className="text-xs text-[var(--text-label)] mt-0.5">
                   Estrazione del {new Date(kyb.createdAt).toLocaleDateString("it-IT")} · provider{" "}
-                  <span className="font-mono text-indigo-300">{kyb.provider}</span> · modalità{" "}
-                  <span className="font-mono text-indigo-300">{kyb.mode}</span>
+                  <span className="font-mono text-[var(--brand)]">{kyb.provider}</span> · modalità{" "}
+                  <span className="font-mono text-[var(--brand)]">{kyb.mode}</span>
                 </p>
               </div>
             </div>
@@ -296,9 +296,9 @@ export default function KycReviewPage() {
             ))}
 
             {/* Level 2 Section */}
-            <div className="p-4 bg-violet-950/30 border-b border-[var(--surface-border)]">
-              <h3 className="font-semibold text-violet-200 flex items-center space-x-2">
-                <ShieldCheck className="w-5 h-5 text-violet-400" />
+            <div className="p-4 bg-[var(--surface-soft)] border-b border-[var(--surface-border)]">
+              <h3 className="font-semibold text-[var(--text)] flex items-center space-x-2">
+                <ShieldCheck className="w-5 h-5 text-[var(--text-label)]" />
                 <span>Livello 2: Borsa Carichi / Marketplace</span>
                 <span className={`text-xs font-semibold px-2 py-1 rounded ${level2Complete ? "bg-emerald-950 text-emerald-300" : level2Pending > 0 ? "bg-amber-950 text-amber-300" : "bg-[var(--surface-strong)] text-[var(--text-label)]"}`}>
                   {level2Complete ? "Completo" : level2Pending > 0 ? "In Attesa" : "Da Caricare"}
@@ -308,7 +308,7 @@ export default function KycReviewPage() {
             {level2Docs.map((doc) => (
               <div key={doc.id} className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[var(--surface-soft)] transition">
                 <div className="flex items-start space-x-4 min-w-0">
-                  <div className="w-10 h-10 bg-violet-950/80 border border-violet-800/60 rounded-xl flex items-center justify-center text-violet-400 flex-shrink-0">
+                  <div className="w-10 h-10 bg-[var(--surface-soft)] border border-[var(--surface-border)] rounded-xl flex items-center justify-center text-[var(--text-label)] flex-shrink-0">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">

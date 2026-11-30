@@ -218,10 +218,10 @@ export default function CostiMezziPage() {
           <p className="mt-1 text-sm text-[var(--text-label)]">Libretto, gomme, officina, assicurazione e costo reale al chilometro.</p>
         </div>
         <div className="flex gap-2">
-          <a href="/api/export?type=costs" className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500">
+          <a href="/api/export?type=costs" className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]">
             <Download className="h-4 w-4" /> Esporta CSV
           </a>
-          <button type="button" onClick={() => fileRef.current?.click()} disabled={ocrLoading} className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50">
+          <button type="button" onClick={() => fileRef.current?.click()} disabled={ocrLoading} className="inline-flex items-center gap-2 rounded-lg bg-[var(--brand)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-strong)] disabled:opacity-50">
             {ocrLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanLine className="h-4 w-4" />} Leggi libretto
           </button>
           <input
@@ -241,8 +241,8 @@ export default function CostiMezziPage() {
       {success && <div className="rounded-xl border border-emerald-800/60 bg-emerald-950/40 p-3 text-sm text-emerald-200">{success}</div>}
 
       {libretto && (
-        <section className="rounded-xl border border-indigo-800/60 bg-indigo-950/30 p-5">
-          <h2 className="mb-3 flex items-center font-semibold text-indigo-100"><Camera className="mr-2 h-4 w-4" /> Dati letti dal libretto</h2>
+        <section className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-soft)] p-5">
+          <h2 className="mb-3 flex items-center font-semibold text-[var(--text)]"><Camera className="mr-2 h-4 w-4" /> Dati letti dal libretto</h2>
           <div className="grid gap-2 text-sm md:grid-cols-4">
             <p><span className="text-[var(--text-label)]">Targa:</span> <b className="text-[var(--text)]">{libretto.targa ?? "—"}</b></p>
             <p><span className="text-[var(--text-label)]">Marca:</span> <b className="text-[var(--text)]">{libretto.marca ?? "—"}</b></p>

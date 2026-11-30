@@ -233,8 +233,8 @@ export default async function DashboardPage() {
     acc[v.categoria] = (acc[v.categoria] ?? 0) + 1;
     return acc;
   }, {});
-  const chartData = Object.entries(byCategory).map(([label, value]) => ({
-    label: label.slice(0, 6),
+  const chartData = Object.entries(byCategory).map(([category, value]) => ({
+    label: label(category),
     value,
   }));
 
@@ -355,21 +355,18 @@ export default async function DashboardPage() {
           label="Mezzi"
           value={String(vehicles.length)}
           hint={`${availableVehicles} disponibili`}
-          tone={GREEN}
           icon={<Car className="h-[18px] w-[18px]" />}
         />
         <MetricCard
           label="Viaggi attivi"
           value={String(activeTrips)}
           hint="Assegnati o in corso"
-          tone={INFO}
           icon={<Route className="h-[18px] w-[18px]" />}
         />
         <MetricCard
           label="Km Geotab · 30 giorni"
           value={geotabKm30 > 0 ? geotabKm30.toLocaleString("it-IT") : "—"}
           hint={geotabTrips30 > 0 ? `${geotabTrips30} viaggi registrati` : "Nessun dato nel periodo"}
-          tone={BRAND}
           icon={<Gauge className="h-[18px] w-[18px]" />}
         />
       </div>

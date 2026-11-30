@@ -69,11 +69,11 @@ function localDateTime(date: Date) {
 
 const statusStyles: Record<string, string> = {
   DA_ASSEGNARE: "bg-[var(--surface-soft)] text-[var(--text-soft)] border border-[var(--surface-border)]",
-  ASSEGNATO: "bg-indigo-950 text-indigo-300 border border-indigo-800/60",
+  ASSEGNATO: "bg-[var(--surface-soft)] text-[var(--brand)] border border-[var(--surface-border)]",
   IN_CORSO: "bg-amber-950 text-amber-300 border border-amber-800/60",
   COMPLETATO: "bg-emerald-950 text-emerald-300 border border-emerald-800/60",
   ANNULLATO: "bg-red-950 text-red-300 border border-red-800/60",
-  SUBAPPALTATO: "bg-purple-950 text-purple-300 border border-purple-800/60",
+  SUBAPPALTATO: "bg-[var(--surface-soft)] text-[var(--info)] border border-[var(--surface-border)]",
 };
 
 export default function TripsPage() {
@@ -381,16 +381,16 @@ export default function TripsPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard/trips/importa"
-            className="bg-[var(--surface-strong)] hover:bg-[var(--surface-border)] text-[var(--text)] text-sm font-semibold px-4 py-2.5 rounded-xl border border-[var(--surface-border)] flex items-center space-x-2 transition"
+            className="ops-btn ops-btn--secondary ops-btn--sm"
           >
-            <FileUp className="w-4 h-4" />
+            <FileUp className="h-4 w-4" />
             <span className="hidden sm:inline">Importa rendiconto</span>
           </Link>
           <button
             onClick={openAddModal}
-            className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center space-x-2 transition-colors"
+            className="ops-btn ops-btn--primary ops-btn--sm"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="h-4 w-4" />
             <span>Aggiungi viaggio</span>
           </button>
         </div>
@@ -479,10 +479,10 @@ export default function TripsPage() {
                 <tr>
                   <th className="px-6 py-4">Tratta</th>
                   <th className="px-6 py-4">Ritiro</th>
-                  <th className="px-6 py-4">Merce</th>
-                  <th className="px-6 py-4">Mezzo</th>
-                  <th className="px-6 py-4">Autista</th>
-                  <th className="px-6 py-4">Margine</th>
+                  <th className="hidden px-6 py-4 xl:table-cell">Merce</th>
+                  <th className="hidden px-6 py-4 xl:table-cell">Mezzo</th>
+                  <th className="hidden px-6 py-4 lg:table-cell">Autista</th>
+                  <th className="hidden px-6 py-4 lg:table-cell">Margine</th>
                   <th className="px-6 py-4">Stato</th>
                   <th className="px-6 py-4"></th>
                 </tr>
@@ -519,19 +519,19 @@ export default function TripsPage() {
                     <td className="px-6 py-4 text-xs font-mono text-[var(--text-label)]">
                       {new Date(t.dataRitiro).toLocaleDateString("it-IT")}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="hidden px-6 py-4 xl:table-cell">
                       <p className="text-[var(--text)]">{t.tipoMerce}</p>
                       <p className="text-[11px] text-[var(--text-label-soft)]">
                         {t.pesoKg} kg · {t.volumeM3} m³
                       </p>
                     </td>
-                    <td className="px-6 py-4 text-xs font-mono text-[var(--text-soft)]">
+                    <td className="hidden px-6 py-4 text-xs font-mono text-[var(--text-soft)] xl:table-cell">
                       {t.vehicle ? t.vehicle.targa : "—"}
                     </td>
-                    <td className="px-6 py-4 text-xs text-[var(--text-soft)]">
+                    <td className="hidden px-6 py-4 text-xs text-[var(--text-soft)] lg:table-cell">
                       {t.driver ? `${t.driver.nome} ${t.driver.cognome}` : "—"}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="hidden px-6 py-4 lg:table-cell">
                       {t.prezzo != null ? (
                         <span className="text-xs font-semibold text-emerald-300">
                           € {(t.prezzo - (t.costo ?? 0)).toFixed(2)}
@@ -950,7 +950,7 @@ export default function TripsPage() {
                 </div>
                 <div>
                   <label className="flex items-center text-xs font-semibold text-[var(--text-soft)] mb-1">
-                    <User className="w-3.5 h-3.5 mr-1 text-indigo-400" /> Autista (opzionale)
+                    <User className="w-3.5 h-3.5 mr-1 text-[var(--brand)]" /> Autista (opzionale)
                   </label>
                   <select
                     value={driverId}

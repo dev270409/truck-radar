@@ -364,7 +364,7 @@ export default function CaricoPage() {
     <div className="space-y-6">
       <div>
         <h1 className="flex items-center text-2xl font-semibold text-[var(--text)]">
-          <Boxes className="mr-2.5 h-6 w-6 text-indigo-400" /> Piano di carico
+          <Boxes className="mr-2.5 h-6 w-6 text-[var(--brand)]" /> Piano di carico
         </h1>
         <p className="mt-1 text-sm text-[var(--text-label)]">
           Colli, metri lineari, peso sugli assi e vista 3D. Calcola prima di partire, stampa per il magazzino.
@@ -427,7 +427,7 @@ export default function CaricoPage() {
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-soft)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500"
+                className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-soft)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]"
               >
                 {ocrLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
                 Leggi packing list
@@ -454,7 +454,7 @@ export default function CaricoPage() {
               <button
                 type="button"
                 onClick={() => setItems((p) => [...p, emptyItem()])}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-indigo-500"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]"
               >
                 <Plus className="h-3.5 w-3.5" /> Aggiungi collo
               </button>
@@ -577,14 +577,14 @@ export default function CaricoPage() {
                 type="button"
                 onClick={save}
                 disabled={saving || items.length === 0}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-strong)] disabled:opacity-50"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Salva piano
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]"
               >
                 <Upload className="h-4 w-4" /> Stampa
               </button>

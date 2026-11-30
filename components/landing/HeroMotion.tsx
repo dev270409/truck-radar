@@ -1,14 +1,10 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 /**
  * Hero della landing.
- * L'entrata è CSS-first: il contenuto è visibile anche senza JavaScript e non
- * produce mismatch di idratazione con prefers-reduced-motion.
- * Motion resta sulle micro-interazioni del bottone primario.
+ * L'entrata è CSS-first: il contenuto è visibile anche senza JavaScript.
+ * Motion resta sul carico del camion, dove serve davvero.
  */
 
 export function HeroMotionTitle({ children }: { children: React.ReactNode }) {
@@ -36,24 +32,16 @@ export function HeroMotionLead({ children }: { children: React.ReactNode }) {
 
 export function HeroMotionActions({ children }: { children: React.ReactNode }) {
   return (
-    <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.25s" }}>
+    <div className="hero-rise mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.25s" }}>
       {children}
     </div>
   );
 }
 
 export function HeroPrimaryCTA({ href, children }: { href: string; children: React.ReactNode }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <motion.div
-      whileHover={reduceMotion ? undefined : { scale: 1.02 }}
-      whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-      transition={{ duration: 0.15 }}
-    >
-      <Link href={href} className="ops-btn ops-btn--primary">
-        {children} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </Link>
-    </motion.div>
+    <Link href={href} className="ops-btn ops-btn--primary">
+      {children} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+    </Link>
   );
 }

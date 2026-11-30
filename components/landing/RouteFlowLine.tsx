@@ -29,23 +29,18 @@ export function RouteFlowLine() {
 
     let cleanup: (() => void) | undefined;
 
-    import("animejs").then((animeModule) => {
-      const anime = (animeModule as Record<string, unknown>).default ?? animeModule;
-      const animation = (anime as (opts: Record<string, unknown>) => unknown)({
-        targets: path,
+    import("animejs").then(({ animate }) => {
+      if (typeof animate !== "function") return;
+      const animation = animate(path, {
         strokeDashoffset: [length, 0],
         duration: 1400,
-        easing: "cubicBezier(0.22, 1, 0.36, 1)",
+        ease: "outCubic",
         delay: 250,
         complete: () => {
           path.style.strokeDasharray = "none";
         },
       });
-      cleanup = () => {
-        if (animation && typeof (animation as { pause?: () => void }).pause === "function") {
-          (animation as { pause: () => void }).pause();
-        }
-      };
+      cleanup = () => animation.pause();
     }).catch(() => {
       path.style.strokeDashoffset = "0";
       path.style.strokeDasharray = "none";

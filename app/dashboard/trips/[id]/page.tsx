@@ -120,11 +120,11 @@ interface TripShare {
 
 const statusStyles: Record<string, string> = {
   DA_ASSEGNARE: "bg-[var(--surface-soft)] text-[var(--text-soft)] border border-[var(--surface-border)]",
-  ASSEGNATO: "bg-indigo-950 text-indigo-300 border border-indigo-800/60",
+  ASSEGNATO: "bg-[var(--surface-soft)] text-[var(--brand)] border border-[var(--surface-border)]",
   IN_CORSO: "bg-amber-950 text-amber-300 border border-amber-800/60",
   COMPLETATO: "bg-emerald-950 text-emerald-300 border border-emerald-800/60",
   ANNULLATO: "bg-red-950 text-red-300 border border-red-800/60",
-  SUBAPPALTATO: "bg-purple-950 text-purple-300 border border-purple-800/60",
+  SUBAPPALTATO: "bg-[var(--surface-soft)] text-[var(--info)] border border-[var(--surface-border)]",
 };
 
 const nextTransitions: Record<string, string[]> = {
@@ -518,7 +518,7 @@ export default function TripDetailPage() {
               </div>
               <div>
                 <label className="flex items-center text-xs font-semibold text-[var(--text-soft)]  mb-1">
-                  <User className="w-3.5 h-3.5 mr-1 text-indigo-400" /> Autista assegnato
+                  <User className="w-3.5 h-3.5 mr-1 text-[var(--brand)]" /> Autista assegnato
                 </label>
                 <select
                   value={driverId}
@@ -803,13 +803,13 @@ Apri
         {/* Subappalto & Vettori */}
         <div className="p-6 bg-[var(--surface)] border border-[var(--surface-border)] rounded-xl">
           <h3 className="text-base font-semibold text-[var(--text)] mb-4 flex items-center">
-            <Handshake className="w-5 h-5 mr-2 text-purple-400" /> Subappalto & Vettori
+            <Handshake className="w-5 h-5 mr-2 text-[var(--info)]" /> Subappalto & Vettori
           </h3>
 
           {trip.status === "SUBAPPALTATO" ? (
-            <div className="p-3 bg-purple-950/60 border border-purple-800 text-purple-200 text-sm rounded-xl">
+            <div className="p-3 bg-[var(--surface-soft)] border border-[var(--surface-border)] text-[var(--text)] text-sm rounded-xl">
               <p className="font-semibold">Viaggio subappaltato a vettore esterno.</p>
-              <p className="text-xs text-purple-300/80 mt-1">
+              <p className="text-xs text-[var(--info)] mt-1">
                 {subProposals.find((p) => p.status === "CONFERMATO")?.carrier?.ragioneSociale ??
                   "Vettore del network"}
                 {" · "}
@@ -871,7 +871,7 @@ Apri
               )}
 
               {subMsg && (
-                <p className="mb-4 text-xs text-purple-300 bg-purple-950/40 border border-purple-800/60 rounded-xl px-3 py-2">
+                <p className="mb-4 text-xs text-[var(--info)] bg-[var(--surface-soft)] border border-[var(--surface-border)] rounded-xl px-3 py-2">
                   {subMsg}
                 </p>
               )}
@@ -924,7 +924,7 @@ Apri
                           <button
                             onClick={() => propose(s)}
                             disabled={!s.capacitaOk}
-                            className="text-xs font-semibold bg-purple-600 hover:bg-purple-500 disabled:opacity-40 text-white px-3 py-1.5 rounded-lg"
+                            className="text-xs font-semibold bg-[var(--brand)] hover:bg-[var(--brand-strong)] disabled:opacity-40 text-white px-3 py-1.5 rounded-lg"
                           >
                             Proponi subappalto
                           </button>

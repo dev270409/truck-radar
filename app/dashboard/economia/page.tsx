@@ -48,7 +48,7 @@ const eur = (n: number) =>
 
 const TYPE_LABELS: Record<Tx["type"], { label: string; cls: string }> = {
   ESCROW: { label: "Escrow Viaggio", cls: "text-emerald-300 bg-emerald-950/60 border-emerald-800/60" },
-  COMMISSION: { label: "Commissione", cls: "text-indigo-300 bg-indigo-950/60 border-indigo-800/60" },
+  COMMISSION: { label: "Commissione", cls: "text-[var(--brand)] bg-[var(--surface-soft)] border-[var(--surface-border)]" },
   PAYOUT: { label: "Prelievo", cls: "text-amber-300 bg-amber-950/60 border-amber-800/60" },
   SUBSCRIPTION: { label: "Abbonamento", cls: "text-sky-300 bg-sky-950/60 border-sky-800/60" },
 };
@@ -188,9 +188,9 @@ export default function EconomiaPage() {
         </div>
         <div className="p-5 bg-[var(--surface)] border border-[var(--surface-border)] rounded-xl">
           <p className="text-xs font-semibold text-[var(--text-label)]  ">Commissioni Piattaforma</p>
-          <h3 className="text-2xl font-semibold text-indigo-300 mt-1 flex items-center space-x-1.5">
+          <h3 className="text-2xl font-semibold text-[var(--brand)] mt-1 flex items-center space-x-1.5">
             <span>{data ? eur(data.commissioni) : "—"}</span>
-            {data && <span className="text-xs bg-indigo-950/60 border border-indigo-800/60 px-2 py-0.5 rounded">{data.rate}%</span>}
+            {data && <span className="text-xs bg-[var(--surface-soft)] border border-[var(--surface-border)] px-2 py-0.5 rounded">{data.rate}%</span>}
           </h3>
           <p className="text-xs text-[var(--text-label-soft)] mt-1">Fee versata a Truck Radar</p>
         </div>

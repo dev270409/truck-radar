@@ -69,7 +69,7 @@ export default function TutorialBanner() {
       <div className="flex shrink-0 items-center gap-2">
         <a
           href="/dashboard/assistenza"
-          className="ops-btn ops-btn--primary ops-btn--sm"
+          className="ops-btn ops-btn--secondary ops-btn--sm"
         >
           <PlayCircle className="h-3.5 w-3.5" />
           Guarda ora

@@ -237,10 +237,10 @@ export default function CisternePage() {
 
       <section className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center font-semibold text-[var(--text)]"><Download className="mr-2 h-4 w-4 text-indigo-400" /> Prospetto accise</h2>
+          <h2 className="flex items-center font-semibold text-[var(--text)]"><Download className="mr-2 h-4 w-4 text-[var(--brand)]" /> Prospetto accise</h2>
           <div className="flex items-center gap-2">
             <input type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="w-24 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-soft)] px-2 py-1.5 text-sm text-[var(--text)]" />
-            <button type="button" onClick={exportAccise} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-indigo-500"><Download className="h-3.5 w-3.5" /> Esporta</button>
+            <button type="button" onClick={exportAccise} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]"><Download className="h-3.5 w-3.5" /> Esporta</button>
           </div>
         </div>
         <div className="space-y-2 md:hidden">

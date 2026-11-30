@@ -16,6 +16,7 @@ export default function BarChart({
 }) {
   const hasData = data.length > 0 && data.some((d) => d.value > 0);
   const max = Math.max(...data.map((d) => d.value), 1);
+  const maxIndex = data.findIndex((d) => d.value === max);
   return (
     <div className="ops-card p-4 md:p-5">
       <div className="mb-4">
@@ -37,28 +38,40 @@ export default function BarChart({
         </div>
       ) : (
         <div
-          className="flex h-[150px] items-end gap-2"
+          className="flex h-[150px] items-end gap-2 border-b pb-1"
+          style={{ borderColor: "var(--surface-border)" }}
           role="img"
           aria-label={`Distribuzione dei mezzi per categoria: ${data.map((item) => `${item.label}, ${item.value}`).join("; ")}`}
         >
-          {data.map((d) => (
-            <div key={d.label} className="flex flex-1 flex-col items-center gap-2">
-              <div className="flex w-full flex-1 items-end">
+          {data.map((d, index) => {
+            const isLead = index === maxIndex;
+            const pct = Math.min(Math.max((d.value / (max + 1)) * 100, 6), 78);
+            return (
+              <div key={d.label} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+                <span
+                  className="font-mono text-[10px] tabular-nums"
+                  style={{ color: isLead ? "var(--text)" : "var(--text-label)" }}
+                >
+                  {d.value}
+                </span>
                 <div
-                  className="w-full rounded-t-[4px]"
+                  className="mx-auto w-full max-w-[64px] rounded-t-[4px]"
                   style={{
-                    height: `${Math.max((d.value / max) * 100, 4)}%`,
-                    background: "var(--brand)",
+                    height: `${pct}%`,
+                    background: isLead ? "var(--brand)" : "var(--surface-border)",
                     minHeight: 4,
                   }}
                   title={`${d.label}: ${d.value}`}
                 />
+                <span
+                  className="text-[11px] font-medium"
+                  style={{ color: isLead ? "var(--text)" : "var(--text-label)" }}
+                >
+                  {d.label}
+                </span>
               </div>
-              <span className="text-[11px] font-medium" style={{ color: "var(--text-label)" }}>
-                {d.label}
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

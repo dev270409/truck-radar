@@ -72,7 +72,7 @@ export default function AnalyticsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text)] flex items-center">
-            <BarChart3 className="w-6 h-6 mr-2.5 text-indigo-400" /> Analytics
+            <BarChart3 className="w-6 h-6 mr-2.5 text-[var(--brand)]" /> Analytics
           </h1>
           <p className="text-sm text-[var(--text-label)] mt-1">Performance per mezzo e per autista (base km T13).</p>
         </div>

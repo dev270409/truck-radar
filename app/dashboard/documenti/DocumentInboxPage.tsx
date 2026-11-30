@@ -60,7 +60,7 @@ interface VehicleOption {
 const STATUS_STYLES: Record<string, string> = {
   DA_CLASSIFICARE: "bg-sky-950 text-sky-300 border-sky-800",
   DA_COLLEGARE: "bg-amber-950 text-amber-300 border-amber-800",
-  DA_APPROVARE: "bg-violet-950 text-violet-300 border-violet-800",
+  DA_APPROVARE: "bg-[var(--surface-soft)] text-[var(--info)] border-[var(--surface-border)]",
   ARCHIVIATO: "bg-emerald-950 text-emerald-300 border-emerald-800",
   RIFIUTATO: "bg-red-950 text-red-300 border-red-800",
 };
@@ -313,7 +313,7 @@ export default function DocumentInboxPage({
         {[
           { key: "DA_CLASSIFICARE", label: "Da classificare", tone: "text-sky-300" },
           { key: "DA_COLLEGARE", label: "Da collegare", tone: "text-amber-300" },
-          { key: "DA_APPROVARE", label: "Da approvare", tone: "text-violet-300" },
+          { key: "DA_APPROVARE", label: "Da approvare", tone: "text-[var(--info)]" },
           { key: "ARCHIVIATO", label: "Archiviati", tone: "text-emerald-300" },
         ].map((card) => (
           <button

@@ -125,6 +125,8 @@ function CargoGlyph({ item }: { item: CargoItem }) {
 
 const CARGO_SEQUENCE: CargoItem[] = buildCargoSequence();
 
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
 export function TruckCargoVisual() {
   const reduceMotion = useReducedMotion();
   const truckRef = useRef<SVGGElement>(null);
@@ -291,16 +293,21 @@ export function TruckCargoVisual() {
               <circle cx={wheel.cx} cy={wheel.cy} r="11" fill="var(--text)" opacity="0.8" />
               <circle cx={wheel.cx} cy={wheel.cy} r="5" fill="var(--surface)" opacity="0.6" />
               {/* Battistrada */}
-              {[0, 1, 2, 3, 4].map((spoke) => (
-                <line
-                  key={spoke}
-                  x1={wheel.cx + Math.cos((spoke * Math.PI) / 2.5) * 4}
-                  y1={wheel.cy + Math.sin((spoke * Math.PI) / 2.5) * 4}
-                  x2={wheel.cx + Math.cos((spoke * Math.PI) / 2.5) * 9}
-                  y2={wheel.cy + Math.sin((spoke * Math.PI) / 2.5) * 9}
-                  stroke="var(--surface)" strokeWidth="1" opacity="0.3"
-                />
-              ))}
+              {[0, 1, 2, 3, 4].map((spoke) => {
+                const angle = (spoke * Math.PI) / 2.5;
+                const cos = Math.cos(angle);
+                const sin = Math.sin(angle);
+                return (
+                  <line
+                    key={spoke}
+                    x1={round2(wheel.cx + cos * 4)}
+                    y1={round2(wheel.cy + sin * 4)}
+                    x2={round2(wheel.cx + cos * 9)}
+                    y2={round2(wheel.cy + sin * 9)}
+                    stroke="var(--surface)" strokeWidth="1" opacity="0.3"
+                  />
+                );
+              })}
             </g>
           ))}
 
@@ -352,7 +359,7 @@ export function TruckCargoVisual() {
             rx="2.5"
             fill={isFull ? "var(--success)" : "var(--brand)"}
             initial={false}
-            animate={{ width: Math.max((metersUsed / MAX_METERS) * TRAILER_W, 0) }}
+            animate={{ width: Math.max(round2((metersUsed / MAX_METERS) * TRAILER_W), 0) }}
             transition={{ type: "spring", stiffness: 120, damping: 20 }}
           />
           <text

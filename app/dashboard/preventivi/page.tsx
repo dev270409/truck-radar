@@ -194,14 +194,14 @@ export default function PreventiviPage() {
         <div className="flex gap-2">
           <a
             href="/api/export?type=quotes"
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-indigo-500"
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]"
           >
             <Download className="h-4 w-4" /> Esporta CSV
           </a>
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--brand)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-strong)]"
           >
             <Plus className="h-4 w-4" /> Nuovo preventivo
           </button>
@@ -225,7 +225,7 @@ export default function PreventiviPage() {
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
               </select>
-              <a href="/dashboard/anagrafica" className="text-xs font-semibold text-indigo-300 hover:text-indigo-200">
+              <a href="/dashboard/anagrafica" className="text-xs font-semibold text-[var(--brand)] hover:text-[var(--text)]">
                 Gestisci anagrafica
               </a>
             </div>

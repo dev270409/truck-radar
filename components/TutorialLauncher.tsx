@@ -43,7 +43,7 @@ export default function TutorialLauncher() {
         aria-haspopup="dialog"
         aria-label={`Guarda la guida: ${tutorial.title} (${tutorial.durationLabel})`}
         title={tutorial.title}
-        className="group relative inline-flex h-9 items-center gap-2.5 rounded-lg border px-3.5 text-sm font-medium transition-all"
+        className="group relative inline-flex h-9 items-center gap-2.5 rounded-lg border px-3.5 text-sm font-medium transition-colors hover:bg-[var(--surface-soft)]"
         style={{
           borderColor: "color-mix(in oklab, var(--brand) 35%, var(--surface-border))",
           background: "color-mix(in oklab, var(--brand) 8%, var(--surface))",
@@ -51,7 +51,7 @@ export default function TutorialLauncher() {
         }}
       >
         <span
-          className="grid h-6 w-6 shrink-0 place-items-center rounded-md transition-transform group-hover:scale-110"
+          className="grid h-6 w-6 shrink-0 place-items-center rounded-md"
           style={{ background: "var(--brand)", color: "white" }}
         >
           <PlayCircle className="h-3.5 w-3.5" />
@@ -60,7 +60,7 @@ export default function TutorialLauncher() {
           <span className="text-[11px] font-semibold" style={{ color: "var(--text)" }}>
             Come si usa
           </span>
-          <span className="mt-0.5 flex items-center gap-1 text-[9px]" style={{ color: "var(--text-label)" }}>
+          <span className="mt-0.5 flex items-center gap-1 text-[10px]" style={{ color: "var(--text-label)" }}>
             <Clock className="h-2.5 w-2.5" />
             {tutorial.durationLabel}
           </span>

@@ -116,7 +116,7 @@ function Original_GeofencePage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text)] flex items-center">
-            <MapPin className="w-6 h-6 mr-2.5 text-violet-400" /> Aree e Geofence
+            <MapPin className="w-6 h-6 mr-2.5 text-[var(--text-label)]" /> Aree e Geofence
           </h1>
           <p className="text-sm text-[var(--text-label)] mt-1">
             Zone personalizzate per il monitoraggio della flotta (alert di ingresso/uscita in arrivo).
@@ -124,7 +124,7 @@ function Original_GeofencePage() {
         </div>
         <button
           onClick={openCreate}
-          className="bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl   flex items-center space-x-2 transition"
+          className="bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-white text-sm font-semibold px-4 py-2.5 rounded-xl   flex items-center space-x-2 transition"
         >
           <Plus className="w-4 h-4" /> <span>Nuova Area</span>
         </button>
@@ -205,7 +205,7 @@ function Original_GeofencePage() {
         <div className="fixed inset-0 bg-black/60  z-50 flex items-center justify-center p-4">
           <div className="bg-[var(--surface)] border border-[var(--surface-border)] rounded-xl w-full max-w-md p-6  space-y-4">
             <h3 className="text-lg font-semibold text-[var(--text)] flex items-center">
-              <MapPin className="w-5 h-5 mr-2 text-violet-400" /> {editing ? "Modifica Area" : "Nuova Area"}
+              <MapPin className="w-5 h-5 mr-2 text-[var(--text-label)]" /> {editing ? "Modifica Area" : "Nuova Area"}
             </h3>
             {error && (
               <div className="p-3 bg-red-950/60 border border-red-800 text-red-200 text-xs rounded-xl">{error}</div>
@@ -219,7 +219,7 @@ function Original_GeofencePage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="es. Base Milano Est"
-                  className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-violet-500 rounded-xl px-4 py-2 text-[var(--text)] outline-none"
+                  className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[var(--brand)] rounded-xl px-4 py-2 text-[var(--text)] outline-none"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -231,7 +231,7 @@ function Original_GeofencePage() {
                     value={lat}
                     onChange={(e) => setLat(e.target.value)}
                     placeholder="45.46"
-                    className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-violet-500 rounded-xl px-4 py-2 text-[var(--text)] outline-none"
+                    className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[var(--brand)] rounded-xl px-4 py-2 text-[var(--text)] outline-none"
                   />
                 </div>
                 <div>
@@ -242,7 +242,7 @@ function Original_GeofencePage() {
                     value={lng}
                     onChange={(e) => setLng(e.target.value)}
                     placeholder="9.19"
-                    className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-violet-500 rounded-xl px-4 py-2 text-[var(--text)] outline-none"
+                    className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[var(--brand)] rounded-xl px-4 py-2 text-[var(--text)] outline-none"
                   />
                 </div>
               </div>
@@ -255,7 +255,7 @@ function Original_GeofencePage() {
                   max={50000}
                   value={raggio}
                   onChange={(e) => setRaggio(e.target.value)}
-                  className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-violet-500 rounded-xl px-4 py-2 text-[var(--text)] outline-none"
+                  className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[var(--brand)] rounded-xl px-4 py-2 text-[var(--text)] outline-none"
                 />
               </div>
               <div>
@@ -280,7 +280,7 @@ function Original_GeofencePage() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   rows={2}
-                  className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-violet-500 rounded-xl px-4 py-2 text-[var(--text)] outline-none"
+                  className="w-full bg-[var(--surface-soft)] border border-[var(--surface-border)] focus:border-[var(--brand)] rounded-xl px-4 py-2 text-[var(--text)] outline-none"
                 />
               </div>
               <div className="flex justify-end space-x-3 pt-3 border-t border-[var(--surface-border)]">
@@ -294,7 +294,7 @@ function Original_GeofencePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-xl font-semibold flex items-center space-x-2"
+                  className="px-5 py-2 bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-white rounded-xl font-semibold flex items-center space-x-2"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Salva Area</span>}
                 </button>

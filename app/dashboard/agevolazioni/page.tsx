@@ -38,7 +38,7 @@ const opportunities = [
     title: "Rimborso pedaggi Albo",
     category: "Pedaggi",
     icon: Route,
-    tone: "text-violet-300",
+    tone: "text-[var(--info)]",
     summary: "Riduzioni/rimborsi autostradali per imprese iscritte all'Albo, con percentuali annuali.",
     action: "Verifica percentuali, fatturato pedaggio e classe del veicolo.",
     href: "https://www.mit.gov.it/",

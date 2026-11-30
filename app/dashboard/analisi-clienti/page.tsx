@@ -157,7 +157,7 @@ export default function AnalisiClientiPage() {
           </h1>
           <p className="mt-1 text-sm text-[var(--text-label)]">Carica le bolle esportate dal gestionale: chi è fermo, chi cala, chi cresce.</p>
         </div>
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--brand)] px-3 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-strong)]">
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
           Carica CSV
           <input
@@ -235,7 +235,7 @@ export default function AnalisiClientiPage() {
         <div className="hidden overflow-x-auto rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] md:block">
           <div className="flex items-center justify-between border-b border-[var(--surface-border)] px-4 py-3">
             <p className="text-sm font-semibold text-[var(--text)]">Allarmi commerciali</p>
-            <button type="button" onClick={exportAnalysis} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-indigo-500">
+            <button type="button" onClick={exportAnalysis} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]">
               <Download className="h-3.5 w-3.5" /> Esporta
             </button>
           </div>

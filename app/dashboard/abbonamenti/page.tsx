@@ -75,7 +75,7 @@ export default async function AbbonamentiPage() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center space-x-2">
               <span className="text-xs font-semibold text-[var(--text-label)]   flex items-center">
-                <Sparkles className="w-4 h-4 mr-1.5 text-indigo-300" /> Piano attuale
+                <Sparkles className="w-4 h-4 mr-1.5 text-[var(--brand)]" /> Piano attuale
               </span>
             </div>
             <span className={`text-[11px] font-semibold  px-2.5 py-1 rounded-full ${statusBadge(company?.subscriptionStatus ?? "TRIAL")}`}>

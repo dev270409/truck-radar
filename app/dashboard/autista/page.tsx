@@ -32,11 +32,11 @@ interface Trip {
 
 const statusStyles: Record<string, string> = {
   DA_ASSEGNARE: "bg-[var(--surface-soft)] text-[var(--text-soft)] border border-[var(--surface-border)]",
-  ASSEGNATO: "bg-indigo-950 text-indigo-300 border border-indigo-800/60",
+  ASSEGNATO: "bg-[var(--surface-soft)] text-[var(--brand)] border border-[var(--surface-border)]",
   IN_CORSO: "bg-amber-950 text-amber-300 border border-amber-800/60",
   COMPLETATO: "bg-emerald-950 text-emerald-300 border border-emerald-800/60",
   ANNULLATO: "bg-red-950 text-red-300 border border-red-800/60",
-  SUBAPPALTATO: "bg-purple-950 text-purple-300 border border-purple-800/60",
+  SUBAPPALTATO: "bg-[var(--surface-soft)] text-[var(--info)] border border-[var(--surface-border)]",
 };
 
 export default function AutistaTripsPage() {

@@ -122,7 +122,7 @@ export default function ReviewsPage() {
           </div>
           <p className="text-xs text-[var(--text-label-soft)] mt-1">{rep?.count ?? 0} recensioni pubblicate</p>
         </div>
-        <div className="flex items-center space-x-2 text-xs text-purple-300 bg-purple-950/40 border border-purple-800/60 rounded-xl px-4 py-2.5">
+        <div className="flex items-center space-x-2 text-xs text-[var(--info)] bg-[var(--surface-soft)] border border-[var(--surface-border)] rounded-xl px-4 py-2.5">
           <Sparkles className="w-4 h-4" />
           <span>Reputazione usata dai suggerimenti del network (subappalto).</span>
         </div>
@@ -151,7 +151,7 @@ export default function ReviewsPage() {
               <div key={t.tripId} className="bg-[var(--surface-soft)] border border-[var(--surface-border)] rounded-xl p-4">
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-semibold text-[var(--text)]">{t.route ?? "Trasporto"}</span>
-                  <span className="text-[11px] font-semibold  px-2 py-0.5 rounded bg-indigo-950 text-indigo-300">
+                  <span className="text-[11px] font-semibold  px-2 py-0.5 rounded bg-[var(--surface-soft)] text-[var(--brand)]">
                     Tu: {label(t.role)}
                   </span>
                 </div>

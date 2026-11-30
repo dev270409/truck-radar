@@ -502,6 +502,12 @@ body {
   color: var(--text-label);
 }
 
+/* Titoli di pagina coerenti anche nelle pagine legacy. */
+.dashboard-dark h1 {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
 .register-dark {
   color: var(--text);
 }
@@ -548,6 +554,13 @@ body {
 .register-dark .bg-blue-600,
 .register-dark .bg-indigo-600 {
   background: var(--brand) !important;
+  color: var(--bg-grad-a) !important;
+}
+
+/* Testo scuro sui bottoni brand mappati, per contrasto in dark mode. */
+.dashboard-dark .bg-\[var\(--brand\)\].text-white,
+.register-dark .bg-\[var\(--brand\)\].text-white {
+  color: var(--bg-grad-a) !important;
 }
 .dashboard-dark .text-indigo-300,
 .dashboard-dark .text-blue-400,

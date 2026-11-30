@@ -1,14 +1,20 @@
 import { auth } from "@/auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Boxes, FileText, Fuel, Route } from "lucide-react";
+import { ArrowRight, Boxes, FileText, Fuel, Route } from "lucide-react";
 import PublicFooter from "@/components/PublicFooter";
 import Logo from "@/components/Logo";
 import { HeroMotionTitle, HeroMotionLead, HeroMotionActions, HeroPrimaryCTA } from "@/components/landing/HeroMotion";
 import { RouteFlowLine } from "@/components/landing/RouteFlowLine";
 import { TruckCargoVisual } from "@/components/landing/TruckCargoVisual";
+import { ProductPreview } from "@/components/landing/ProductPreview";
 
 export const revalidate = 0;
+
+const plans = [
+  { key: "BASE", vehicles: "Fino a 15", drivers: "Fino a 15", price: "59", primary: false },
+  { key: "PRO", vehicles: "Fino a 50", drivers: "Fino a 50", price: "199", primary: true },
+] as const;
 
 export default async function HomePage() {
   const session = await auth();
@@ -32,6 +38,7 @@ export default async function HomePage() {
             style={{ color: "var(--text-soft)" }}
           >
             <a href="#funzioni" className="hover:text-[var(--text)]">Funzioni</a>
+            <a href="#prodotto" className="hover:text-[var(--text)]">Prodotto</a>
             <a href="#flusso" className="hover:text-[var(--text)]">Flusso</a>
             <a href="#prezzi" className="hover:text-[var(--text)]">Prezzi</a>
           </nav>
@@ -47,6 +54,7 @@ export default async function HomePage() {
                 style={{ background: "var(--surface)", borderColor: "var(--surface-border)" }}
               >
                 <a href="#funzioni" className="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-[var(--surface-soft)]">Funzioni</a>
+                <a href="#prodotto" className="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-[var(--surface-soft)]">Prodotto</a>
                 <a href="#flusso" className="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-[var(--surface-soft)]">Flusso</a>
                 <a href="#prezzi" className="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-[var(--surface-soft)]">Prezzi</a>
               </nav>
@@ -75,13 +83,20 @@ export default async function HomePage() {
               </HeroMotionTitle>
               <HeroMotionLead>
                 Importi il rendiconto del mese, il sistema riconosce i viaggi e li
-                abbinia alla flotta. Se un match è incerto, lo vedi e decidi tu.
+                abbina alla flotta. Se un match è incerto, lo vedi e decidi tu.
                 Tutto il resto — scadenze, assegnazioni, carburante — sta nello stesso posto.
               </HeroMotionLead>
               <HeroMotionActions>
                 <HeroPrimaryCTA href="/register?plan=BASE">
                   Prova Truck Radar
                 </HeroPrimaryCTA>
+                <a
+                  href="#prodotto"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium transition-colors hover:text-[var(--text)]"
+                  style={{ color: "var(--text-soft)" }}
+                >
+                  Guarda come funziona <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </HeroMotionActions>
               <p className="mt-5 text-sm" style={{ color: "var(--text-label)" }}>
                 21 giorni · Nessuna carta · Nessuna configurazione obbligatoria
@@ -111,6 +126,9 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* ======== PRODOTTO: rendiconto → viaggio ======== */}
+        <ProductPreview />
 
         {/* ======== COSA FA ======== */}
         <section id="funzioni" className="scroll-mt-20 py-16 lg:py-20">
@@ -178,7 +196,7 @@ export default async function HomePage() {
               </h2>
               <p className="ops-subtitle mt-4 text-[var(--text-soft)]">
                 Nessun passo è automatico al cento per cento. Il sistema propone,
-                tu confermi. I casi dubbii restano dubbi fino a quando non li risolvi.
+                tu confermi. I casi dubbi restano dubbi fino a quando non li risolvi.
               </p>
             </div>
 
@@ -235,25 +253,62 @@ export default async function HomePage() {
               Due piani, nessuna sorpresa
             </h2>
 
-            <div className="mt-8 overflow-x-auto">
+            <div className="mt-8 grid gap-3 md:hidden">
+              {plans.map((plan) => (
+                <article key={plan.key} className="ops-card p-4">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <div>
+                      <p className="font-display text-base font-semibold" style={{ color: plan.primary ? "var(--brand)" : "var(--text)" }}>
+                        {plan.key}
+                      </p>
+                      <p className="ops-label mt-1">
+                        {plan.primary ? "Per flotte fino a 50 mezzi" : "Per iniziare"}
+                      </p>
+                    </div>
+                    <p className="font-display text-xl font-semibold tabular-nums" style={{ color: "var(--text)" }}>
+                      €{plan.price}
+                      <span className="ml-1 text-xs font-normal" style={{ color: "var(--text-label)" }}>/mese</span>
+                    </p>
+                  </div>
+                  <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+                    <div>
+                      <dt className="ops-label">Mezzi</dt>
+                      <dd style={{ color: "var(--text-soft)" }}>{plan.vehicles}</dd>
+                    </div>
+                    <div>
+                      <dt className="ops-label">Autisti</dt>
+                      <dd style={{ color: "var(--text-soft)" }}>{plan.drivers}</dd>
+                    </div>
+                  </dl>
+                  <Link
+                    href={`/register?plan=${plan.key}`}
+                    className={`ops-btn ${plan.primary ? "ops-btn--primary" : "ops-btn--secondary"} mt-4 w-full`}
+                  >
+                    Prova {plan.key}
+                  </Link>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-8 hidden overflow-x-auto md:block">
               <table className="w-full text-sm">
+                <caption className="sr-only">
+                  Confronto tra i piani BASE e PRO: mezzi, autisti, prezzo mensile e prova gratuita
+                </caption>
                 <thead>
                   <tr
                     className="border-b text-left text-xs"
                     style={{ borderColor: "var(--surface-border)", color: "var(--text-label)" }}
                   >
-                    <th className="pb-3 pr-6 font-medium">Piano</th>
-                    <th className="pb-3 pr-6 font-medium">Mezzi</th>
-                    <th className="pb-3 pr-6 font-medium">Autisti</th>
-                    <th className="pb-3 pr-6 font-medium">Prezzo</th>
-                    <th className="pb-3 font-medium">Prova</th>
+                    <th scope="col" className="pb-3 pr-6 font-medium">Piano</th>
+                    <th scope="col" className="pb-3 pr-6 font-medium">Mezzi</th>
+                    <th scope="col" className="pb-3 pr-6 font-medium">Autisti</th>
+                    <th scope="col" className="pb-3 pr-6 font-medium">Prezzo</th>
+                    <th scope="col" className="pb-3 font-medium">Prova</th>
                   </tr>
                 </thead>
                 <tbody style={{ color: "var(--text-soft)" }}>
-                  {[
-                    { key: "BASE", vehicles: "Fino a 15", drivers: "Fino a 15", price: "59", primary: false },
-                    { key: "PRO", vehicles: "Fino a 50", drivers: "Fino a 50", price: "199", primary: true },
-                  ].map((plan) => (
+                  {plans.map((plan) => (
                     <tr
                       key={plan.key}
                       className="border-b transition-colors"

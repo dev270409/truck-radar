@@ -182,7 +182,7 @@ export default function UsersPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text)] flex items-center">
-            <Users className="w-6 h-6 mr-2.5 text-indigo-400" /> Gestione Team & Autisti
+            <Users className="w-6 h-6 mr-2.5 text-[var(--brand)]" /> Gestione Team & Autisti
           </h1>
           <p className="text-sm text-[var(--text-label)] mt-1">
             Crea le credenziali degli autisti, assegna il mezzo e gestisci il team.
@@ -198,7 +198,7 @@ export default function UsersPage() {
           </Link>
           <button
             onClick={() => setShowAddModal(true)}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl   flex items-center space-x-2 transition"
+            className="bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-white text-sm font-semibold px-4 py-2.5 rounded-xl   flex items-center space-x-2 transition"
           >
             <Plus className="w-4 h-4" />
             <span>Aggiungi utente</span>
@@ -262,7 +262,7 @@ export default function UsersPage() {
                       <button
                         type="button"
                         onClick={() => openPermissions(u)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-soft)] hover:border-indigo-600 hover:text-indigo-200"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-soft)] hover:border-[var(--brand)] hover:text-[var(--text)]"
                       >
                         <ShieldCheck className="h-3.5 w-3.5" /> Permessi
                       </button>
@@ -306,9 +306,9 @@ export default function UsersPage() {
                       <span
                         className={`text-xs font-semibold px-2.5 py-1 rounded-md ${
                           u.role === "ADMIN"
-                            ? "bg-purple-950 text-purple-300 border border-purple-800/60"
+                            ? "bg-[var(--surface-soft)] text-[var(--info)] border border-[var(--surface-border)]"
                             : u.role === "AUTISTA"
-                            ? "bg-indigo-950 text-indigo-300 border border-indigo-800/60"
+                            ? "bg-[var(--surface-soft)] text-[var(--brand)] border border-[var(--surface-border)]"
                             : "bg-blue-950 text-blue-300 border border-blue-800/60"
                         }`}
                       >
@@ -326,7 +326,7 @@ export default function UsersPage() {
                           <button
                             type="button"
                             onClick={() => openPermissions(u)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-soft)] hover:border-indigo-600 hover:text-indigo-200"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--surface-border)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-soft)] hover:border-[var(--brand)] hover:text-[var(--text)]"
                             title="Gestisci permessi"
                           >
                             <ShieldCheck className="h-3.5 w-3.5" /> Permessi
@@ -389,7 +389,7 @@ export default function UsersPage() {
         <div className="fixed inset-0 bg-black/60  z-50 flex items-center justify-center p-4">
           <div className="bg-[var(--surface)] border border-[var(--surface-border)] rounded-xl w-full max-w-md p-6  space-y-4">
             <h3 className="text-lg font-semibold text-[var(--text)] flex items-center">
-              <UserCheck className="w-5 h-5 mr-2 text-indigo-400" /> Crea account del team
+              <UserCheck className="w-5 h-5 mr-2 text-[var(--brand)]" /> Crea account del team
             </h3>
 
             {error && (
@@ -517,7 +517,7 @@ export default function UsersPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold flex items-center space-x-2"
+                  className="px-5 py-2 bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-white rounded-xl font-semibold flex items-center space-x-2"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Crea Utente</span>}
                 </button>
@@ -533,7 +533,7 @@ export default function UsersPage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="flex items-center text-lg font-semibold text-[var(--text)]">
-                  <ShieldCheck className="mr-2 h-5 w-5 text-indigo-400" /> Permessi di {permissionUser.nome} {permissionUser.cognome}
+                  <ShieldCheck className="mr-2 h-5 w-5 text-[var(--brand)]" /> Permessi di {permissionUser.nome} {permissionUser.cognome}
                 </h3>
                 <p className="mt-1 text-xs text-[var(--text-label)]">
                   Il ruolo {label(permissionUser.role)} può accedere solo alle aree spuntate. Le API verificano gli stessi permessi.
@@ -562,7 +562,7 @@ export default function UsersPage() {
                           onChange={(event) =>
                             setPermissionDraft((current) => ({ ...current, [item.key]: event.target.checked }))
                           }
-                          className="h-4 w-4 accent-indigo-500"
+                          className="h-4 w-4 accent-[var(--brand)]"
                         />
                       </label>
                     ))}
@@ -583,7 +583,7 @@ export default function UsersPage() {
                 type="button"
                 onClick={savePermissions}
                 disabled={permissionSaving}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--brand-strong)] disabled:opacity-50"
               >
                 {permissionSaving && <Loader2 className="h-4 w-4 animate-spin" />}
                 Salva permessi
