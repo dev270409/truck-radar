@@ -103,24 +103,52 @@ export default async function HomePage() {
               </p>
             </div>
 
-            {/* Camion che si carica */}
+            {/* Piano di carico: prospetto tecnico, non un camion cartoon */}
             <div
-              className="ops-card relative min-w-0 overflow-hidden p-5 md:p-7"
+              className="ops-card relative min-w-0 overflow-hidden p-5 md:p-6"
               style={{ background: "var(--surface)" }}
             >
-              <div className="flex items-center justify-between gap-3">
-                <p className="ops-label">Piano di carico</p>
-                <span className="font-mono text-[11px]" style={{ color: "var(--text-label-soft)" }}>
-                  esempio · nessun dato reale
-                </span>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="ops-label">Piano di carico</p>
+                  <p className="font-display mt-1 text-lg font-semibold" style={{ color: "var(--text)" }}>
+                    Bilico · 7,5 m
+                  </p>
+                </div>
+                <span className="chip chip-brand">Esempio</span>
               </div>
-              <div className="mt-4">
+
+              <div className="mt-5">
                 <TruckCargoVisual />
               </div>
-              <p
-                className="mt-5 border-t pt-4 text-xs"
-                style={{ borderColor: "var(--surface-border)", color: "var(--text-label)" }}
+
+              <div
+                className="mt-4 flex items-end justify-between gap-4 border-t pt-4"
+                style={{ borderColor: "var(--surface-border)" }}
               >
+                <div>
+                  <p
+                    className="font-mono text-2xl font-semibold tabular-nums"
+                    style={{ color: "var(--text)" }}
+                  >
+                    6,8{" "}
+                    <span className="text-sm font-normal" style={{ color: "var(--text-label)" }}>
+                      / 7,5 m
+                    </span>
+                  </p>
+                  <p className="mt-0.5 text-[11px]" style={{ color: "var(--text-label)" }}>
+                    lineari occupati
+                  </p>
+                </div>
+                <div className="text-right">
+                  <span className="chip chip-success">Ci sta</span>
+                  <p className="mt-1 text-[11px]" style={{ color: "var(--text-label)" }}>
+                    0,7 m liberi
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-3 text-xs" style={{ color: "var(--text-label)" }}>
                 Misura i colli prima di partire, non dopo.
               </p>
             </div>
