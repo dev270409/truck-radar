@@ -300,7 +300,7 @@ export default function OrdiniPage() {
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-[1fr_180px_auto]">
           <input placeholder="Nome brand (es. Trasporti Rossi)" value={brandName} onChange={(e) => setBrandName(e.target.value)} className="rounded-lg border border-[var(--surface-border)] bg-[var(--surface-soft)] px-3 py-2 text-sm text-[var(--text)]" />
-          <input type="color" value={brandColor} onChange={(e) => setBrandColor(e.target.value)} className="h-10 w-full rounded-lg border border-[var(--surface-border)] bg-[var(--surface-soft)] px-2" />
+          <input type="color" value={brandColor} onChange={(e) => setBrandColor(e.target.value)} aria-label="Colore del brand" className="h-10 w-12 shrink-0 cursor-pointer rounded-lg border border-[var(--surface-border)] bg-[var(--surface-soft)] p-1" />
           <button type="button" onClick={updatePortal} disabled={saving || !portal} className="rounded-lg border border-[var(--surface-border)] px-3 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)] disabled:opacity-50">
             Salva brand
           </button>
