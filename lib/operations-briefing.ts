@@ -413,7 +413,7 @@ export async function getOperationsBriefing(companyId: string): Promise<Operatio
   insights.push({
     id: "operations",
     title: "Operatività di oggi",
-    body: `${todayTrips} viaggi in carico, ${unassignedTrips.length} ancora da assegnare. ${atRiskIds.size} viaggi aperti hanno superato la data prevista. ${fleetLabel}.`,
+    body: `${todayTrips} viaggi in carico, ${unassignedTrips.length} ancora da assegnare. ${atRiskIds.size} viaggi aperti hanno superato la data prevista. ${fleetLabel}`,
     evidence: `${missingDocsTrips.length} viaggi senza DDT/POD · ${expiringDocs.length} documenti in scadenza`,
     actionHref: "/dashboard/trips",
     actionLabel: "Apri i viaggi",
