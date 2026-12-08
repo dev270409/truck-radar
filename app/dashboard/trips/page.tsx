@@ -58,9 +58,11 @@ interface Trip {
   status: string;
   vehicle?: { id: string; targa: string } | null;
   driver?: { id: string; nome: string; cognome: string } | null;
+  documentCount?: number;
 }
 
 type TripFilter = "TUTTI" | "DA_ASSEGNARE" | "ATTIVI" | "COMPLETATO";
+type TripScope = "TUTTI" | "OGGI" | "RITARDI" | "DOC_MANCANTI" | "MARGINE";
 
 function localDateTime(date: Date) {
   const pad = (value: number) => String(value).padStart(2, "0");
@@ -84,6 +86,7 @@ export default function TripsPage() {
   const [loading, setLoading] = useState(true);
   const [showAddModal, setShowAddModal] = useState(false);
   const [statusFilter, setStatusFilter] = useState<TripFilter>("TUTTI");
+  const [scope, setScope] = useState<TripScope>("TUTTI");
   const [searchQuery, setSearchQuery] = useState("");
 
   const [luogoRitiro, setLuogoRitiro] = useState("");
@@ -184,6 +187,48 @@ export default function TripsPage() {
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get("scope");
+      if (fromQuery === "late") {
+        setScope("RITARDI");
+        return;
+      }
+      if (fromQuery === "missing-docs") {
+        setScope("DOC_MANCANTI");
+        return;
+      }
+      if (fromQuery === "margin") {
+        setScope("MARGINE");
+        return;
+      }
+      if (fromQuery === "unassigned") {
+        setStatusFilter("DA_ASSEGNARE");
+        return;
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem("trips-view") ?? "null") as {
+          scope?: TripScope;
+          status?: TripFilter;
+        } | null;
+        if (saved?.scope) setScope(saved.scope);
+        if (saved?.status) setStatusFilter(saved.status);
+      } catch {
+        /* preferenze non disponibili */
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("trips-view", JSON.stringify({ scope, status: statusFilter }));
+    } catch {
+      /* preferenze non disponibili */
+    }
+  }, [scope, statusFilter]);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -324,16 +369,55 @@ export default function TripsPage() {
     }
   };
 
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const tomorrowStart = new Date(todayStart.getTime() + 86_400_000);
+
+  const isLateTrip = (trip: Trip) => {
+    if (trip.status === "COMPLETATO" || trip.status === "ANNULLATO") return false;
+    if (new Date(trip.dataConsegna) < now) return true;
+    return (
+      (trip.status === "DA_ASSEGNARE" || trip.status === "ASSEGNATO") &&
+      new Date(trip.dataRitiro) < now
+    );
+  };
+  const isMissingDocs = (trip: Trip) =>
+    trip.status === "COMPLETATO" && (trip.documentCount ?? 0) === 0;
+  const isLowMargin = (trip: Trip) => {
+    if (trip.prezzo == null || trip.costo == null || Number(trip.prezzo) <= 0) return false;
+    return ((Number(trip.prezzo) - Number(trip.costo)) / Number(trip.prezzo)) * 100 < 10;
+  };
+  const isTodayTrip = (trip: Trip) =>
+    (new Date(trip.dataRitiro) >= todayStart && new Date(trip.dataRitiro) < tomorrowStart) ||
+    trip.status === "ASSEGNATO" ||
+    trip.status === "IN_CORSO" ||
+    trip.status === "SUBAPPALTATO";
+
   const tripCounts = trips.reduce(
     (counts, trip) => {
       counts.all += 1;
       if (trip.status === "DA_ASSEGNARE") counts.unassigned += 1;
-      if (trip.status === "ASSEGNATO" || trip.status === "IN_CORSO") counts.active += 1;
+      if (trip.status === "ASSEGNATO" || trip.status === "IN_CORSO" || trip.status === "SUBAPPALTATO") counts.active += 1;
       if (trip.status === "COMPLETATO") counts.completed += 1;
       return counts;
     },
     { all: 0, unassigned: 0, active: 0, completed: 0 }
   );
+
+  const scopeCounts = {
+    today: trips.filter(isTodayTrip).length,
+    late: trips.filter(isLateTrip).length,
+    missingDocs: trips.filter(isMissingDocs).length,
+    lowMargin: trips.filter(isLowMargin).length,
+  };
+
+  const scopeOptions: Array<{ value: TripScope; label: string; count: number }> = [
+    { value: "TUTTI", label: "Tutti", count: tripCounts.all },
+    { value: "OGGI", label: "In carico", count: scopeCounts.today },
+    { value: "RITARDI", label: "In ritardo", count: scopeCounts.late },
+    { value: "DOC_MANCANTI", label: "DDT/POD", count: scopeCounts.missingDocs },
+    { value: "MARGINE", label: "Margine basso", count: scopeCounts.lowMargin },
+  ];
 
   const filterOptions: Array<{ value: TripFilter; label: string; count: number }> = [
     { value: "TUTTI", label: "Tutti", count: tripCounts.all },
@@ -344,10 +428,18 @@ export default function TripsPage() {
 
   const normalizedSearch = searchQuery.trim().toLocaleLowerCase("it-IT");
   const filteredTrips = trips.filter((trip) => {
+    const matchesScope =
+      scope === "TUTTI" ||
+      (scope === "OGGI" && isTodayTrip(trip)) ||
+      (scope === "RITARDI" && isLateTrip(trip)) ||
+      (scope === "DOC_MANCANTI" && isMissingDocs(trip)) ||
+      (scope === "MARGINE" && isLowMargin(trip));
+    if (!matchesScope) return false;
+
     const matchesStatus =
       statusFilter === "TUTTI" ||
       (statusFilter === "ATTIVI"
-        ? trip.status === "ASSEGNATO" || trip.status === "IN_CORSO"
+        ? trip.status === "ASSEGNATO" || trip.status === "IN_CORSO" || trip.status === "SUBAPPALTATO"
         : trip.status === statusFilter);
     if (!matchesStatus) return false;
     if (!normalizedSearch) return true;
@@ -366,9 +458,9 @@ export default function TripsPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text)] flex items-center">
             <Route className="w-6 h-6 mr-2.5 text-blue-400" /> Viaggi
@@ -378,7 +470,7 @@ export default function TripsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/dashboard/trips/importa"
             className="ops-btn ops-btn--secondary ops-btn--sm"
@@ -401,19 +493,20 @@ export default function TripsPage() {
       {forecast && forecast.monthsUsed > 0 && (
         <Link
           href="/dashboard/trips/importa"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-800/50 bg-emerald-950/20 px-4 py-3 transition-colors hover:bg-emerald-950/30"
+          className="ops-card flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 transition-colors hover:border-[var(--brand)]"
         >
-          <div>
-            <p className="text-xs font-semibold text-emerald-200/70">
-              Stima 12 mesi · {forecast.monthsUsed} mes{forecast.monthsUsed === 1 ? "e" : "i"}
-            </p>
-            <p className="font-display text-lg font-semibold text-emerald-100">
+          <div className="flex items-baseline gap-2">
+            <span className="ops-label">Stima 12 mesi</span>
+            <span className="font-mono text-sm font-semibold tabular-nums" style={{ color: "var(--text)" }}>
               € {Math.round(forecast.projected12m).toLocaleString("it-IT")}
-            </p>
+            </span>
           </div>
-          <div className="text-right">
-            <p className="text-xs text-emerald-200/70">Affidabilità {forecast.confidence.toLowerCase()}</p>
-            <p className="text-xs font-semibold text-emerald-200">Apri rendiconti e analisi →</p>
+          <div className="flex items-center gap-2">
+            <span className="text-[10px]" style={{ color: "var(--text-label)" }}>
+              {forecast.monthsUsed} mes{forecast.monthsUsed === 1 ? "e" : "i"} · affidabilità{" "}
+              {forecast.confidence.toLowerCase()}
+            </span>
+            <span className="chip chip-brand">Previsione</span>
           </div>
         </Link>
       )}
@@ -436,6 +529,43 @@ export default function TripsPage() {
         ) : (
           <>
             <div className="grid gap-4 border-b border-[var(--surface-border)] p-4 lg:grid-cols-[minmax(240px,1fr)_auto] lg:items-end">
+              <div className="flex flex-wrap items-center gap-1.5 lg:col-span-2">
+                <span className="ops-label mr-1">Vista</span>
+                {scopeOptions.map((option) => {
+                  const active = scope === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setScope(option.value)}
+                      className={`inline-flex min-h-8 items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                        active
+                          ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--bg-grad-a)]"
+                          : "border-[var(--surface-border)] bg-[var(--surface-soft)] text-[var(--text-soft)] hover:border-[var(--text-label)] hover:text-[var(--text)]"
+                      }`}
+                    >
+                      {option.label}
+                      <span className="font-mono tabular-nums opacity-70">{option.count}</span>
+                    </button>
+                  );
+                })}
+                {(scope !== "TUTTI" || statusFilter !== "TUTTI" || searchQuery) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setScope("TUTTI");
+                      setStatusFilter("TUTTI");
+                      setSearchQuery("");
+                    }}
+                    className="ml-1 text-[11px] font-medium underline underline-offset-2"
+                    style={{ color: "var(--text-label)" }}
+                  >
+                    Azzera
+                  </button>
+                )}
+              </div>
+
               <label htmlFor="trip-search" className="block min-w-0">
                 <span className="mb-1.5 block text-xs font-medium text-[var(--text-soft)]">Cerca per tratta, cliente o mezzo</span>
                 <span className="relative block">
@@ -451,7 +581,8 @@ export default function TripsPage() {
                 </span>
               </label>
 
-              <div role="group" aria-label="Filtra i viaggi per stato" className="flex flex-wrap gap-2">
+              <div role="group" aria-label="Filtra i viaggi per stato" className="flex flex-wrap items-center gap-2">
+                <span className="ops-label mr-1">Stato</span>
                 {filterOptions.map((option) => {
                   const active = statusFilter === option.value;
                   return (
@@ -460,9 +591,9 @@ export default function TripsPage() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setStatusFilter(option.value)}
-                      className={`min-h-11 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                      className={`min-h-8 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                         active
-                          ? "border-blue-500 bg-blue-600 text-white"
+                          ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--bg-grad-a)]"
                           : "border-[var(--surface-border)] bg-[var(--surface-soft)] text-[var(--text-soft)] hover:border-[var(--text-label)] hover:text-[var(--text)]"
                       }`}
                     >
@@ -477,14 +608,14 @@ export default function TripsPage() {
             <table className="w-full text-left text-sm text-[var(--text-soft)]">
               <thead className="bg-black/60 text-xs font-semibold text-[var(--text-label)] border-b border-[var(--surface-border)]">
                 <tr>
-                  <th className="px-6 py-4">Tratta</th>
-                  <th className="px-6 py-4">Ritiro</th>
-                  <th className="hidden px-6 py-4 xl:table-cell">Merce</th>
-                  <th className="hidden px-6 py-4 xl:table-cell">Mezzo</th>
-                  <th className="hidden px-6 py-4 lg:table-cell">Autista</th>
-                  <th className="hidden px-6 py-4 lg:table-cell">Margine</th>
-                  <th className="px-6 py-4">Stato</th>
-                  <th className="px-6 py-4"></th>
+                  <th className="px-4 py-2.5">Tratta</th>
+                  <th className="hidden px-4 py-2.5 sm:table-cell">Ritiro</th>
+                  <th className="hidden px-4 py-2.5 xl:table-cell">Merce</th>
+                  <th className="hidden px-4 py-2.5 xl:table-cell">Mezzo</th>
+                  <th className="hidden px-4 py-2.5 lg:table-cell">Autista</th>
+                  <th className="hidden px-4 py-2.5 lg:table-cell">Margine</th>
+                  <th className="hidden px-4 py-2.5 sm:table-cell">Stato</th>
+                  <th className="px-4 py-2.5"></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--surface-border)]">
@@ -497,6 +628,7 @@ export default function TripsPage() {
                         onClick={() => {
                           setSearchQuery("");
                           setStatusFilter("TUTTI");
+                          setScope("TUTTI");
                         }}
                         className="mt-3 font-semibold text-blue-300 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
                       >
@@ -506,7 +638,7 @@ export default function TripsPage() {
                   </tr>
                 ) : filteredTrips.map((t) => (
                   <tr key={t.id} className="hover:bg-[var(--surface-soft)] transition">
-                    <td className="px-6 py-4">
+                    <td className="px-4 py-2.5">
                       <div className="flex items-center space-x-2 text-[var(--text)] font-medium">
                         <span className="capitalize">{t.luogoRitiro}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--text-label-soft)]" />
@@ -515,23 +647,68 @@ export default function TripsPage() {
                       {t.cliente && (
                         <p className="text-[11px] text-[var(--text-label-soft)] mt-0.5">Cliente: {t.cliente}</p>
                       )}
+                      <p className="mt-0.5 font-mono text-[11px] text-[var(--text-label-soft)] sm:hidden">
+                        Ritiro {new Date(t.dataRitiro).toLocaleDateString("it-IT")}
+                      </p>
+                      <div className="mt-1 sm:hidden">
+                        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold ${statusStyles[t.status] ?? statusStyles.DA_ASSEGNARE}`}>
+                          {label(t.status)}
+                        </span>
+                      </div>
+                      {(isLateTrip(t) || isMissingDocs(t) || isLowMargin(t)) && (
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          {isLateTrip(t) && (
+                            <span
+                              className="inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-medium"
+                              style={{
+                                borderColor: "color-mix(in oklab, var(--danger) 35%, var(--surface-border))",
+                                color: "var(--danger)",
+                              }}
+                            >
+                              In ritardo
+                            </span>
+                          )}
+                          {isMissingDocs(t) && (
+                            <span
+                              className="inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-medium"
+                              style={{
+                                borderColor: "color-mix(in oklab, var(--warning) 35%, var(--surface-border))",
+                                color: "var(--warning)",
+                              }}
+                            >
+                              DDT/POD
+                            </span>
+                          )}
+                          {isLowMargin(t) && (
+                            <span
+                              className="inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-medium"
+                              style={{
+                                borderColor: "color-mix(in oklab, var(--brand) 35%, var(--surface-border))",
+                                color: "var(--brand)",
+                              }}
+                            >
+                              Margine basso
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </td>
-                    <td className="px-6 py-4 text-xs font-mono text-[var(--text-label)]">
+                    <td className="hidden px-4 py-2.5 text-xs font-mono text-[var(--text-label)] sm:table-cell">
                       {new Date(t.dataRitiro).toLocaleDateString("it-IT")}
                     </td>
-                    <td className="hidden px-6 py-4 xl:table-cell">
+                    <td className="hidden px-4 py-2.5 xl:table-cell">
                       <p className="text-[var(--text)]">{t.tipoMerce}</p>
                       <p className="text-[11px] text-[var(--text-label-soft)]">
                         {t.pesoKg} kg · {t.volumeM3} m³
                       </p>
                     </td>
-                    <td className="hidden px-6 py-4 text-xs font-mono text-[var(--text-soft)] xl:table-cell">
+                    <td className="hidden px-4 py-2.5 text-xs font-mono text-[var(--text-soft)] xl:table-cell">
                       {t.vehicle ? t.vehicle.targa : "—"}
                     </td>
-                    <td className="hidden px-6 py-4 text-xs text-[var(--text-soft)] lg:table-cell">
+                    <td className="hidden px-4 py-2.5 text-xs text-[var(--text-soft)] lg:table-cell">
                       {t.driver ? `${t.driver.nome} ${t.driver.cognome}` : "—"}
                     </td>
-                    <td className="hidden px-6 py-4 lg:table-cell">
+                    <td className="hidden px-4 py-2.5 lg:table-cell">
                       {t.prezzo != null ? (
                         <span className="text-xs font-semibold text-emerald-300">
                           € {(t.prezzo - (t.costo ?? 0)).toFixed(2)}
@@ -540,12 +717,12 @@ export default function TripsPage() {
                         <span className="text-xs text-[var(--text-label-soft)]">—</span>
                       )}
                     </td>
-                    <td className="px-6 py-4">
-                      <span className={`text-xs font-semibold px-3 py-1 rounded-full ${statusStyles[t.status] ?? statusStyles.DA_ASSEGNARE}`}>
+                    <td className="hidden px-4 py-2.5 sm:table-cell">
+                      <span className={`whitespace-nowrap text-xs font-semibold px-3 py-1 rounded-full ${statusStyles[t.status] ?? statusStyles.DA_ASSEGNARE}`}>
                         {label(t.status)}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-right">
+                    <td className="px-4 py-2.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
@@ -562,17 +739,18 @@ export default function TripsPage() {
                           onClick={() => duplicateTrip(t)}
                           title="Duplica viaggio con date +1 giorno"
                           aria-label={`Duplica viaggio ${t.luogoRitiro} - ${t.luogoConsegna}`}
-                          className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[var(--text-soft)] hover:text-[var(--text)] bg-[var(--surface-strong)] border border-[var(--surface-border)] px-2.5 py-1.5 rounded-lg transition"
+                          className="hidden items-center space-x-1.5 rounded-lg border border-[var(--surface-border)] bg-[var(--surface-strong)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-soft)] transition hover:text-[var(--text)] lg:inline-flex"
                         >
                           <Copy className="w-3.5 h-3.5" />
                           <span className="hidden xl:inline">Duplica</span>
                         </button>
                         <Link
                           href={`/dashboard/trips/${t.id}`}
+                          aria-label={`Apri il dettaglio del viaggio ${t.luogoRitiro} - ${t.luogoConsegna}`}
                           className="inline-flex items-center space-x-1.5 text-xs font-semibold text-blue-300 hover:text-blue-200 bg-blue-950/40 border border-blue-800/60 px-3 py-1.5 rounded-lg transition"
                         >
                           <Pencil className="w-3.5 h-3.5" />
-                          <span>Dettaglio</span>
+                          <span className="hidden xl:inline">Dettaglio</span>
                         </Link>
                       </div>
                     </td>

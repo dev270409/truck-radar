@@ -99,7 +99,7 @@ export default function OpsTopbar({
       </button>
 
       <Link href="/dashboard" aria-label="Truck Radar — home">
-        <Logo wordmarkClassName="hidden min-[380px]:block" />
+        <Logo wordmarkClassName="hidden min-[480px]:block" />
       </Link>
 
       <div ref={boxRef} className="relative ml-auto hidden max-w-[520px] flex-1 md:ml-8 md:block">

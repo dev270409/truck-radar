@@ -56,7 +56,7 @@ export default function TutorialLauncher() {
         >
           <PlayCircle className="h-3.5 w-3.5" />
         </span>
-        <span className="flex flex-col items-start leading-none">
+        <span className="hidden flex-col items-start leading-none min-[560px]:flex">
           <span className="text-[11px] font-semibold" style={{ color: "var(--text)" }}>
             Come si usa
           </span>

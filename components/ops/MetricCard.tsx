@@ -23,7 +23,7 @@ export default function MetricCard({
           {hint && <div className="mt-2 text-[11px] font-medium" style={{ color: "var(--text-label)" }}>{hint}</div>}
         </div>
         <span
-          className="grid h-[34px] w-[34px] flex-shrink-0 place-items-center rounded-[10px]"
+          className="hidden h-[34px] w-[34px] flex-shrink-0 place-items-center rounded-[10px] sm:grid"
           style={{
             background: "var(--surface-soft)",
             border: "1px solid var(--surface-border)",

@@ -19,7 +19,26 @@ export async function GET() {
     orderBy: { createdAt: "desc" },
   });
 
-  return NextResponse.json({ trips });
+  let docRows: Array<{ tripId: string; count: number }> = [];
+  try {
+    docRows = (await db.$queryRawUnsafe(
+      `SELECT "tripId", COUNT(*)::int AS count
+       FROM "TripDocument"
+       WHERE "companyId" = $1
+       GROUP BY "tripId"`,
+      session.user.companyId
+    )) as Array<{ tripId: string; count: number }>;
+  } catch {
+    docRows = [];
+  }
+  const docsByTrip = new Map(docRows.map((row) => [row.tripId, Number(row.count ?? 0)]));
+
+  return NextResponse.json({
+    trips: trips.map((trip) => ({
+      ...trip,
+      documentCount: docsByTrip.get(trip.id) ?? 0,
+    })),
+  });
 }
 
 export async function POST(req: Request) {
